@@ -1,69 +1,85 @@
-# CodeIgniter 4 Application Starter
+# Taskora
 
-## What is CodeIgniter?
+Taskora adalah aplikasi manajemen tugas pribadi berbasis CodeIgniter 4 dan MySQL. Antarmukanya berbahasa Indonesia dan setiap akun hanya dapat mengakses tugas serta catatannya sendiri.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Fitur
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- Registrasi dan login dengan kata sandi yang di-hash.
+- Dashboard produktivitas, pencarian tugas, statistik penyelesaian, aktivitas mingguan, dan kalender bulanan.
+- Buat, edit, selesaikan/buka kembali, dan hapus tugas dengan prioritas serta tenggat opsional.
+- Kalender menampilkan tenggat tugas; tugas tanpa tenggat tetap ditampilkan menurut tanggal dibuat.
+- Catatan pribadi dan penggantian kata sandi dengan verifikasi kata sandi saat ini.
+- Perlindungan CSRF dan pemeriksaan autentikasi pada seluruh halaman privat.
+- Migrasi database untuk instalasi baru maupun database lama.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Cara termudah: Docker Desktop
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+Persyaratan: Docker Desktop dengan Docker Compose v2.
 
-## Installation & updates
+Di PowerShell pada direktori proyek:
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+```powershell
+.\setup_docker.ps1
+```
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+Script membuat `.env` lokal dengan rahasia acak jika belum tersedia, membangun aplikasi, menunggu MySQL sehat, dan menjalankan migrasi. Buka [http://localhost:8082](http://localhost:8082), lalu buat akun dari halaman **Register**.
 
-## Setup
+Perintah Docker yang berguna:
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+```powershell
+docker compose logs -f app
+docker compose logs -f mysql
+docker compose exec app php spark migrate
+docker compose down
+```
 
-## Important Change with index.php
+Data MySQL tersimpan di volume `mysql_data`. **Jangan gunakan `docker compose down -v` kecuali memang ingin menghapus seluruh database.** Buat backup database secara berkala sebelum memperbarui aplikasi.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## Menjalankan tanpa Docker
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+Persyaratan: PHP 8.2+, Composer, MySQL 8+, dan ekstensi PHP `intl`, `mbstring`, `mysqli`, `pdo_mysql`, `pdo_sqlite`, `sqlite3`, serta `zip`.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+1. Salin `.env.example` menjadi `.env`.
+2. Atur `APP_BASE_URL=http://localhost:8080/` serta `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD` sesuai MySQL lokal.
+3. Pasang dependensi dan buat skema:
 
-## Repository Management
+   ```powershell
+   composer install
+   php spark migrate
+   ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+4. Jalankan server pengembangan:
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+   ```powershell
+   php spark serve --host 127.0.0.1 --port 8080
+   ```
 
-## Server Requirements
+5. Buka [http://localhost:8080](http://localhost:8080).
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+Database harus sudah dibuat dan akun MySQL harus memiliki izin membuat tabel serta indeks. Migrasi menyediakan tabel `users`, `todos`, dan `notes`; impor SQL manual tidak diperlukan.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+## Pengujian
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+```powershell
+composer install
+composer test -- --no-coverage
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+Test menggunakan konfigurasi SQLite sementara CodeIgniter; aplikasi tetap menggunakan MySQL saat dijalankan.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Deployment
+
+- Gunakan HTTPS dan set `APP_BASE_URL` ke URL HTTPS publik.
+- Set `CI_ENVIRONMENT=production`, `COOKIE_SECURE=true`, `DB_*`, dan `ENCRYPTION_KEY` dengan nilai rahasia yang unik melalui environment/secret manager.
+- Buat key acak, misalnya `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`.
+- Jangan commit `.env`, kredensial, file sesi, atau backup database.
+- Jalankan `php spark migrate` saat deploy setelah membuat backup.
+- Pastikan web server hanya mengekspos direktori `public/`; berikan akses tulis ke direktori `writable/`.
+
+## Teknologi
+
+- PHP 8.2+
+- CodeIgniter 4.7
+- MySQL 8
+- PHPUnit 10
+- Docker Compose

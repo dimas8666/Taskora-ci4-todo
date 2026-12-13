@@ -1,26 +1,47 @@
-Write-Host "=========================================="
-Write-Host "   Memulai Setup Aplikasi di Docker"
-Write-Host "=========================================="
+$ErrorActionPreference = 'Stop'
 
-Write-Host "`n[1/4] Menjalankan Docker Compose (Mengunduh & Membangun Container)..."
-docker-compose up -d --build
-
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "`n[ERROR] Docker gagal berjalan. Pastikan Docker Desktop sudah menyala dan internet stabil." -ForegroundColor Red
-    exit
+if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+    throw 'Docker tidak ditemukan. Instal dan jalankan Docker Desktop, lalu coba lagi.'
 }
 
-Write-Host "`n[2/4] Menunggu Database MySQL siap (Mohon tunggu sekitar 20 detik)..."
-Start-Sleep -Seconds 20
+docker compose version *> $null
+if ($LASTEXITCODE -ne 0) {
+    throw 'Docker Compose v2 tidak tersedia. Perbarui Docker Desktop.'
+}
 
-Write-Host "`n[3/4] Menginisialisasi Tabel Database..."
-cmd.exe /c "docker exec -i ci4_mysql mysql -u root -proot todo_app < db_init.sql"
+if (-not (Test-Path '.env')) {
+    Copy-Item '.env.example' '.env'
+}
 
-Write-Host "`n[4/4] Menjalankan Migrasi CodeIgniter..."
-docker exec ci4_app php spark migrate
+$environment = [System.IO.File]::ReadAllText((Resolve-Path '.env'))
+$environment = [regex]::Replace($environment, '(?m)^APP_BASE_URL=http://localhost:8080/$', 'APP_BASE_URL=http://localhost:8082/')
+$randomGenerator = [System.Security.Cryptography.RandomNumberGenerator]::Create()
 
-Write-Host "`n=========================================="
-Write-Host "   SELESAI! Aplikasi Berhasil Dijadikan Docker!" -ForegroundColor Green
-Write-Host "   - Akses Web: http://localhost:8082"
-Write-Host "   - Akses Database: http://localhost:8081"
-Write-Host "=========================================="
+foreach ($key in @('MYSQL_ROOT_PASSWORD', 'MYSQL_PASSWORD', 'ENCRYPTION_KEY')) {
+    if ($environment -match "(?m)^$key=REPLACE_WITH_.*$") {
+        $bytes = New-Object byte[] 32
+        $randomGenerator.GetBytes($bytes)
+        $secret = -join ($bytes | ForEach-Object { $_.ToString('x2') })
+        $environment = [regex]::Replace($environment, "(?m)^$key=.*$", "$key=$secret")
+    }
+}
+
+$randomGenerator.Dispose()
+$utf8WithoutBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText((Resolve-Path '.env'), $environment, $utf8WithoutBom)
+
+Write-Host 'Membangun dan menjalankan Taskora...'
+docker compose up -d --build
+if ($LASTEXITCODE -ne 0) {
+    throw 'Docker Compose gagal dijalankan. Periksa pesan error Docker.'
+}
+
+Write-Host 'Menjalankan migrasi database...'
+docker compose exec -T app php spark migrate
+if ($LASTEXITCODE -ne 0) {
+    throw 'Migrasi database gagal. Periksa konfigurasi dan log dengan: docker compose logs app mysql'
+}
+
+Write-Host ''
+Write-Host 'Taskora siap digunakan: http://localhost:8082' -ForegroundColor Green
+Write-Host 'Rahasia database tersimpan di .env (jangan unggah file tersebut ke Git).'

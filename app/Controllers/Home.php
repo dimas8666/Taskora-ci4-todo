@@ -4,8 +4,10 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function index()
     {
-        return view('welcome_message', ['logged_in' => session()->get('logged_in')]);
+        return redirect()->to(
+            session()->get('logged_in') === true ? base_url('dashboard') : base_url('login'),
+        );
     }
 }

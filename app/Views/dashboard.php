@@ -119,43 +119,43 @@
 </head>
 <body class="flex min-h-screen">
 <!-- SideNavBar -->
-<aside class="h-screen w-64 border-r border-white/10 bg-surface-container-low/40 backdrop-blur-xl flex flex-col p-element-padding-lg sticky top-0 shrink-0">
+<aside class="h-screen w-16 lg:w-64 border-r border-white/10 bg-surface-container-low/40 backdrop-blur-xl flex flex-col p-2 lg:p-element-padding-lg sticky top-0 shrink-0">
 <div class="mb-10">
-<h1 class="font-headline-md text-headline-md font-bold text-secondary">Elegansi Presisi</h1>
-<p class="font-body-md text-body-md text-on-surface-variant opacity-70">Manajemen Tugas</p>
+<h1 class="hidden lg:block font-headline-md text-headline-md font-bold text-secondary">Taskora</h1>
+<p class="hidden lg:block font-body-md text-body-md text-on-surface-variant opacity-70">Manajemen Tugas</p>
 </div>
 <nav class="flex-grow space-y-2">
-<a class="sidebar-link flex items-center gap-3 p-3 text-on-secondary-fixed bg-secondary rounded-lg font-bold Active: scale-95 transition-all duration-300" href="#" onclick="switchTab('tab-beranda', this)">
+<a class="sidebar-link flex items-center gap-3 p-3 text-on-secondary-fixed bg-secondary rounded-lg font-bold Active: scale-95 transition-all duration-300" href="#tab-beranda" onclick="switchTab('tab-beranda', this); return false">
 <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-<span class="font-body-md text-body-md">Beranda</span>
+<span class="hidden lg:inline font-body-md text-body-md">Beranda</span>
 </a>
-<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#" onclick="switchTab('tab-tugas', this)">
+<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#tab-tugas" onclick="switchTab('tab-tugas', this); return false">
 <span class="material-symbols-outlined" data-icon="checklist">checklist</span>
-<span class="font-body-md text-body-md">Tugas Saya</span>
+<span class="hidden lg:inline font-body-md text-body-md">Tugas Saya</span>
 </a>
-<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#" onclick="switchTab('tab-kalender', this)">
+<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#tab-kalender" onclick="switchTab('tab-kalender', this); return false">
 <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
-<span class="font-body-md text-body-md">Kalender</span>
+<span class="hidden lg:inline font-body-md text-body-md">Kalender</span>
 </a>
-<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#" onclick="switchTab('tab-statistik', this)">
+<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#tab-statistik" onclick="switchTab('tab-statistik', this); return false">
 <span class="material-symbols-outlined" data-icon="insights">insights</span>
-<span class="font-body-md text-body-md">Statistik</span>
+<span class="hidden lg:inline font-body-md text-body-md">Statistik</span>
 </a>
-<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#" onclick="switchTab('tab-pengaturan', this)">
+<a class="sidebar-link flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all duration-300 rounded-lg" href="#tab-pengaturan" onclick="switchTab('tab-pengaturan', this); return false">
 <span class="material-symbols-outlined" data-icon="settings">settings</span>
-<span class="font-body-md text-body-md">Pengaturan</span>
+<span class="hidden lg:inline font-body-md text-body-md">Pengaturan</span>
 </a>
 </nav>
 <div class="mt-auto pt-6 border-t border-white/5">
 <button onclick="document.getElementById('taskModal').classList.toggle('hidden')" class="w-full bg-secondary text-on-secondary-fixed font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-all">
 <span class="material-symbols-outlined text-xl" data-icon="add">add</span>
-<span>Tugas Baru</span>
+<span class="hidden lg:inline">Tugas Baru</span>
 </button>
 <div class="mt-6 flex items-center gap-3">
 <img alt="User Premium Profile" class="w-10 h-10 rounded-full border border-secondary/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5jITkx0c7OlbjnJv6-a-LOvxktL8B1-WUe8fpouN3hZ1zOOd0fZ4ZMSIyF1RUZa-3swzFIukpmWZvCmGXcEaqi2jH_u1vZ6J1pDVkAsTmKJZkpNGE5x0CgKoDuWHthWHqHVPNu--LU4PTk-GVu_AvZEqzoxta6y_ThII6iKB3pxLXFAJkAq_ac11qNkWaC7vBVfj7WJquUfwfMCIi7ccYAd8h-3QlfKvgpmDBZDr20xrWvTd9cC48zaj_aC5ds2H4xCKSBmIyi0I"/>
 <div class="overflow-hidden">
-<p class="font-body-md text-body-md font-bold truncate"><?= esc($username) ?></p>
-<p class="text-[10px] text-secondary uppercase tracking-widest">Eksklusif</p>
+<p class="hidden lg:block font-body-md text-body-md font-bold truncate"><?= esc($username) ?></p>
+<p class="hidden lg:block text-[10px] text-secondary uppercase tracking-widest">Workspace Pribadi</p>
 </div>
 </div>
 </div>
@@ -168,7 +168,7 @@
 <div class="relative">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl" data-icon="search">search</span>
 <form action="<?= base_url('dashboard') ?>" method="GET">
-<input name="search" value="<?= esc($_GET['search'] ?? '') ?>" class="bg-surface-container-low/50 border-none rounded-full pl-10 pr-4 py-2 w-64 text-body-md focus:ring-1 focus:ring-secondary/50 placeholder:text-on-surface-variant/50" placeholder="Cari tugas..." type="text"/>
+<input name="search" value="<?= esc($search) ?>" class="bg-surface-container-low/50 border-none rounded-full pl-10 pr-4 py-2 w-36 sm:w-64 text-body-md focus:ring-1 focus:ring-secondary/50 placeholder:text-on-surface-variant/50" placeholder="Cari tugas..." type="text"/>
 </form>
 </div>
 </div>
@@ -179,9 +179,12 @@
 <button class="text-on-surface-variant hover:text-secondary cursor-pointer transition-all" onclick="toggleTheme()">
 <span id="theme-icon" class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
 </button>
-<a href="<?= base_url('logout') ?>" class="text-on-surface-variant hover:text-error cursor-pointer transition-all" title="Logout">
+<form action="<?= base_url('logout') ?>" method="POST">
+<?= csrf_field() ?>
+<button type="submit" class="text-on-surface-variant hover:text-error cursor-pointer transition-all" title="Logout">
 <span class="material-symbols-outlined" data-icon="logout">logout</span>
-</a>
+</button>
+</form>
 <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
 <div class="flex items-center gap-3">
 <span class="font-body-md text-body-md font-medium text-on-surface">Pusat Kendali</span>
@@ -191,6 +194,15 @@
 </header>
 <!-- Content Canvas -->
 <div id="tab-beranda" class="tab-content block p-container-margin space-y-10 max-w-[1400px] mx-auto w-full">
+<?php if (session()->getFlashdata('error')): ?>
+<p role="alert" class="glass-card border-error/30 text-error p-4 rounded-xl"><?= esc(session()->getFlashdata('error')) ?></p>
+<?php endif; ?>
+<?php if (session()->getFlashdata('success')): ?>
+<p role="status" class="glass-card border-secondary/30 text-secondary p-4 rounded-xl"><?= esc(session()->getFlashdata('success')) ?></p>
+<?php endif; ?>
+<?php if (session()->getFlashdata('settings_success')): ?>
+<p role="status" class="glass-card border-secondary/30 text-secondary p-4 rounded-xl"><?= esc(session()->getFlashdata('settings_success')) ?></p>
+<?php endif; ?>
 <!-- Hero: Kemajuan Hari Ini -->
 <section class="relative overflow-hidden glass-card rounded-[2rem] p-element-padding-lg flex items-center justify-between shadow-2xl">
 <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-secondary/5 blur-[100px] rounded-full"></div>
@@ -257,30 +269,48 @@
                     <?php else: ?>
                         <span class="<?= $todo['priority'] === 'High' ? 'bg-error-container/20 text-error' : 'bg-secondary/10 text-secondary' ?> px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"><?= esc($todo['priority']) ?></span>
                         <div class="flex gap-2">
-                            <a href="<?= base_url('todo/complete/' . $todo['id']) ?>" class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" data-icon="check">check</a>
-                            <a href="<?= base_url('todo/delete/' . $todo['id']) ?>" class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" data-icon="delete">delete</a>
+                            <form action="<?= base_url('todo/toggle/' . $todo['id']) ?>" method="POST">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="material-symbols-outlined text-on-surface-variant hover:text-secondary transition-colors" aria-label="Tandai tugas selesai">check</button>
+                            </form>
+                            <form action="<?= base_url('todo/delete/' . $todo['id']) ?>" method="POST" onsubmit="return confirm('Hapus tugas ini?')">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors" aria-label="Hapus tugas">delete</button>
+                            </form>
                         </div>
                     <?php endif; ?>
                 </div>
                 <h4 class="font-headline-md text-headline-md mb-3 <?= $todo['status'] === 'Completed' ? 'line-through decoration-secondary/50' : 'group-hover:text-secondary transition-colors' ?>"><?= esc($todo['task']) ?></h4>
                 <p class="text-on-surface-variant text-body-md mb-8 flex-grow"><?= $todo['status'] === 'Completed' ? 'Selesai dikerjakan.' : 'Tugas ini berstatus prioritas ' . strtolower($todo['priority']) . '.' ?></p>
+                <details class="mb-4">
+                    <summary class="cursor-pointer text-sm text-secondary hover:underline">Edit tugas</summary>
+                    <form action="<?= base_url('todo/update/' . $todo['id']) ?>" method="POST" class="mt-4 flex flex-col gap-3">
+                        <?= csrf_field() ?>
+                        <label class="text-xs text-on-surface-variant" for="task-edit-name-<?= (int) $todo['id'] ?>">Nama tugas</label>
+                        <input id="task-edit-name-<?= (int) $todo['id'] ?>" name="task" value="<?= esc($todo['task'], 'attr') ?>" maxlength="255" required class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface" type="text"/>
+                        <label class="text-xs text-on-surface-variant" for="task-edit-priority-<?= (int) $todo['id'] ?>">Prioritas</label>
+                        <select id="task-edit-priority-<?= (int) $todo['id'] ?>" name="priority" class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface">
+                            <option value="Low" <?= $todo['priority'] === 'Low' ? 'selected' : '' ?>>Rendah</option>
+                            <option value="Medium" <?= $todo['priority'] === 'Medium' ? 'selected' : '' ?>>Sedang</option>
+                            <option value="High" <?= $todo['priority'] === 'High' ? 'selected' : '' ?>>Tinggi</option>
+                        </select>
+                        <label class="text-xs text-on-surface-variant" for="task-edit-date-<?= (int) $todo['id'] ?>">Tenggat</label>
+                        <input id="task-edit-date-<?= (int) $todo['id'] ?>" name="due_date" value="<?= esc($todo['due_date'] ?? '', 'attr') ?>" class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface" type="date"/>
+                        <button type="submit" class="bg-secondary text-on-secondary-fixed font-bold py-3 rounded-xl">Simpan perubahan</button>
+                    </form>
+                </details>
                 <div class="flex items-center justify-between pt-6 border-t border-white/5 mt-auto">
                     <div class="flex items-center gap-2 text-on-surface-variant">
                         <span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
                         <span class="text-[12px]">Dibuat: <?= date('d M Y', strtotime($todo['created_at'] ?? 'now')) ?></span>
                     </div>
-                    <?php if ($todo['priority'] === 'High' && $todo['status'] !== 'Completed'): ?>
-                    <div class="flex -space-x-2">
-                        <img alt="Tim Member" class="w-6 h-6 rounded-full border border-surface-dim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKcrcZT_wSrQW_s4zVHDB_B0WmEuY02tuBpFc4KL3kN9g6CnwDg6SKKUrmcy1KeNDeSYDG79lBZeygMzq9eSXlAmmvRG7Sd_SajmVFBd2NrJn2g_qzZq8P4d9eACUzUNtsnsFg9qi0lqxJ6Lk4J66rLc3DYg-TnC4g6Nq6cu-LffRgsoyccdOaOPGOnIn9_4oF6d1LXelxYcPHKQtDVe6skClFokyXxHady-guLwP9ecSxNMpZews2m6T4w1GXM35B2y3eypZuXVc"/>
-                        <img alt="Tim Member" class="w-6 h-6 rounded-full border border-surface-dim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTR52lfvDE9MamCDUYkDNJkWtaQJjp9oapPKWrduDCp5lw0d0UG6G3fN1SBbuLMn4uCMQVWUoqK4-jXtHER_HUZdN8ibVrGXv3jqS3xmyMj6Y_e1FrvRU4HnPTRwCaTxOc8HSyguzqDdNKLBVtOkFrACi12NNT2uo7g8oGQmOQDQysp4MIYQMR-kIn1Up7LntqVmzzyePd0hoe8JhTs50_8tUd6tWNq1UAchqtotyK4B5zh-zek54VnDFNAoDrnzdRESzxZRSmx-Y"/>
-                    </div>
-                    <?php elseif ($todo['priority'] === 'Medium' && $todo['status'] !== 'Completed'): ?>
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-sm text-secondary" data-icon="attachment">attachment</span>
-                        <span class="text-[12px] text-on-surface-variant">2 Lampiran</span>
-                    </div>
-                    <?php endif; ?>
                 </div>
+                <?php if (! empty($todo['due_date'])): ?>
+                    <p class="mt-2 text-xs <?= $todo['status'] === 'Pending' && $todo['due_date'] < date('Y-m-d') ? 'text-error' : 'text-on-surface-variant' ?>">
+                        Tenggat: <?= date('d M Y', strtotime($todo['due_date'])) ?>
+                        <?= $todo['status'] === 'Pending' && $todo['due_date'] < date('Y-m-d') ? '(Terlambat)' : '' ?>
+                    </p>
+                <?php endif; ?>
             </div>
         <?php endforeach; ?>
     <?php endif; ?>
@@ -291,7 +321,7 @@
 <div class="lg:col-span-2 glass-card rounded-3xl p-element-padding-lg">
 <div class="flex items-center justify-between mb-8">
 <h3 class="font-headline-md text-headline-md">Aktivitas Mingguan</h3>
-<div class="text-[12px] font-bold text-secondary uppercase tracking-widest"><?= strtoupper(date('F Y')) ?></div>
+<div class="text-[12px] font-bold text-secondary uppercase tracking-widest"><?= esc(strtoupper(date('F Y'))) ?></div>
 </div>
 <div class="flex justify-between items-end h-40 gap-4">
 <?php foreach ($weeklyActivity as $day => $percent): ?>
@@ -299,7 +329,7 @@
 <div class="w-full bg-white/5 rounded-t-lg relative overflow-hidden" style="height: <?= $percent ?>%;">
 <div class="absolute bottom-0 w-full bg-secondary h-full <?= $percent <= 15 ? 'opacity-20' : ($percent < 50 ? 'opacity-40' : '') ?>"></div>
 </div>
-<span class="text-[10px] <?= date('D') == $day || ($day == 'Sen' && date('D')=='Mon') ? 'text-secondary font-bold' : 'text-on-surface-variant' ?>"><?= esc(strtoupper($day)) ?></span>
+<span class="text-[10px] <?= $todayDay === $day ? 'text-secondary font-bold' : 'text-on-surface-variant' ?>"><?= esc(strtoupper($day)) ?></span>
 </div>
 <?php endforeach; ?>
 </div>
@@ -313,7 +343,10 @@
     <?php foreach($notes as $note): ?>
     <div class="flex justify-between items-center bg-surface/30 p-2 rounded-lg backdrop-blur-md border border-white/5">
         <p class="text-on-surface text-body-sm line-clamp-2"><?= esc($note['content']) ?></p>
-        <a href="<?= base_url('note/delete/'.$note['id']) ?>" class="material-symbols-outlined text-error text-sm hover:opacity-80 transition-opacity ml-2">delete</a>
+        <form action="<?= base_url('note/delete/' . $note['id']) ?>" method="POST" onsubmit="return confirm('Hapus catatan ini?')">
+            <?= csrf_field() ?>
+            <button type="submit" class="material-symbols-outlined text-error text-sm hover:opacity-80 transition-opacity ml-2" aria-label="Hapus catatan">delete</button>
+        </form>
     </div>
     <?php endforeach; ?>
 <?php else: ?>
@@ -347,19 +380,46 @@
                                 <span class="<?= $todo['priority'] === 'High' ? 'bg-error-container/20 text-error' : 'bg-secondary/10 text-secondary' ?> px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"><?= esc($todo['priority']) ?></span>
                             <?php endif; ?>
                             <div class="flex gap-2 <?= $todo['status'] !== 'Completed' ? 'opacity-0 group-hover:opacity-100 transition-opacity' : '' ?>">
-                                <?php if ($todo['status'] !== 'Completed'): ?>
-                                    <a href="<?= base_url('todo/complete/' . $todo['id']) ?>" class="material-symbols-outlined text-secondary hover:text-white transition-colors" data-icon="check">check</a>
-                                <?php endif; ?>
-                                <a href="<?= base_url('todo/delete/' . $todo['id']) ?>" class="material-symbols-outlined text-error hover:text-white transition-colors" data-icon="delete">delete</a>
+                                <form action="<?= base_url('todo/toggle/' . $todo['id']) ?>" method="POST">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="material-symbols-outlined text-secondary hover:text-white transition-colors" aria-label="<?= $todo['status'] === 'Completed' ? 'Tandai belum selesai' : 'Tandai selesai' ?>"><?= $todo['status'] === 'Completed' ? 'undo' : 'check' ?></button>
+                                </form>
+                                <form action="<?= base_url('todo/delete/' . $todo['id']) ?>" method="POST" onsubmit="return confirm('Hapus tugas ini?')">
+                                    <?= csrf_field() ?>
+                                    <button type="submit" class="material-symbols-outlined text-error hover:text-white transition-colors" aria-label="Hapus tugas">delete</button>
+                                </form>
                             </div>
                         </div>
                         <h4 class="font-headline-md text-headline-md mb-3 <?= $todo['status'] === 'Completed' ? 'line-through decoration-secondary/50' : 'group-hover:text-secondary transition-colors' ?>"><?= esc($todo['task']) ?></h4>
+                        <details class="mb-4">
+                            <summary class="cursor-pointer text-sm text-secondary hover:underline">Edit tugas</summary>
+                            <form action="<?= base_url('todo/update/' . $todo['id']) ?>" method="POST" class="mt-4 flex flex-col gap-3">
+                                <?= csrf_field() ?>
+                                <label class="text-xs text-on-surface-variant" for="list-task-edit-name-<?= (int) $todo['id'] ?>">Nama tugas</label>
+                                <input id="list-task-edit-name-<?= (int) $todo['id'] ?>" name="task" value="<?= esc($todo['task'], 'attr') ?>" maxlength="255" required class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface" type="text"/>
+                                <label class="text-xs text-on-surface-variant" for="list-task-edit-priority-<?= (int) $todo['id'] ?>">Prioritas</label>
+                                <select id="list-task-edit-priority-<?= (int) $todo['id'] ?>" name="priority" class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface">
+                                    <option value="Low" <?= $todo['priority'] === 'Low' ? 'selected' : '' ?>>Rendah</option>
+                                    <option value="Medium" <?= $todo['priority'] === 'Medium' ? 'selected' : '' ?>>Sedang</option>
+                                    <option value="High" <?= $todo['priority'] === 'High' ? 'selected' : '' ?>>Tinggi</option>
+                                </select>
+                                <label class="text-xs text-on-surface-variant" for="list-task-edit-date-<?= (int) $todo['id'] ?>">Tenggat</label>
+                                <input id="list-task-edit-date-<?= (int) $todo['id'] ?>" name="due_date" value="<?= esc($todo['due_date'] ?? '', 'attr') ?>" class="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-on-surface" type="date"/>
+                                <button type="submit" class="bg-secondary text-on-secondary-fixed font-bold py-3 rounded-xl">Simpan perubahan</button>
+                            </form>
+                        </details>
                         <div class="flex items-center justify-between pt-6 border-t border-white/5 mt-auto">
                             <div class="flex items-center gap-2 text-on-surface-variant">
                                 <span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
                                 <span class="text-[12px]"><?= date('d M Y', strtotime($todo['created_at'] ?? 'now')) ?></span>
                             </div>
                         </div>
+                        <?php if (! empty($todo['due_date'])): ?>
+                            <p class="mt-2 text-xs <?= $todo['status'] === 'Pending' && $todo['due_date'] < date('Y-m-d') ? 'text-error' : 'text-on-surface-variant' ?>">
+                                Tenggat: <?= date('d M Y', strtotime($todo['due_date'])) ?>
+                                <?= $todo['status'] === 'Pending' && $todo['due_date'] < date('Y-m-d') ? '(Terlambat)' : '' ?>
+                            </p>
+                        <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
             <?php endif; ?>
@@ -371,13 +431,13 @@
 <div id="tab-kalender" class="tab-content hidden max-w-4xl mx-auto space-y-8 w-full pb-10">
     <!-- Month Switcher -->
     <section class="flex justify-between items-center bg-surface/5 backdrop-blur-3xl rounded-xl p-element-padding-sm border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.4)]">
-        <button class="text-on-surface-variant hover:text-secondary transition-colors p-2 rounded-full">
+        <a href="<?= base_url('dashboard') . '?' . http_build_query(['month' => $previousMonth, 'search' => $search]) ?>#tab-kalender" aria-label="Bulan sebelumnya" class="text-on-surface-variant hover:text-secondary transition-colors p-2 rounded-full">
             <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">chevron_left</span>
-        </button>
-        <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-widest uppercase"><?= strftime('%B %Y') ?></h2>
-        <button class="text-on-surface-variant hover:text-secondary transition-colors p-2 rounded-full">
+        </a>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-widest uppercase"><?= esc($monthLabel) ?></h2>
+        <a href="<?= base_url('dashboard') . '?' . http_build_query(['month' => $nextMonth, 'search' => $search]) ?>#tab-kalender" aria-label="Bulan berikutnya" class="text-on-surface-variant hover:text-secondary transition-colors p-2 rounded-full">
             <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">chevron_right</span>
-        </button>
+        </a>
     </section>
 
     <!-- Calendar Grid -->
@@ -445,7 +505,7 @@
         <h2 class="font-headline-xl text-headline-xl mb-6">Keamanan & Profil</h2>
         <?php if(session()->getFlashdata('settings_success')): ?>
             <div class="bg-secondary/20 text-secondary border border-secondary/50 p-4 rounded-xl mb-6">
-                <?= session()->getFlashdata('settings_success') ?>
+                <?= esc(session()->getFlashdata('settings_success')) ?>
             </div>
         <?php endif; ?>
         <form action="<?= base_url('settings/update') ?>" method="POST" class="flex flex-col gap-6">
@@ -454,9 +514,11 @@
                 <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Username Anda</label>
                 <input type="text" value="<?= esc($username) ?>" disabled class="w-full bg-surface-container-low/50 border border-white/5 rounded-xl py-4 px-4 text-on-surface/50 outline-none cursor-not-allowed"/>
             </div>
-            <div>
-                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Ganti Kata Sandi</label>
-                <input name="password" required placeholder="Ketik kata sandi baru..." class="w-full bg-surface-container-high border border-white/10 rounded-xl py-4 px-4 text-on-surface focus:ring-1 focus:ring-secondary outline-none placeholder:text-on-surface-variant/30" type="password"/>
+            <div class="space-y-4">
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider">Ganti Kata Sandi</label>
+                <input name="current_password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Kata sandi saat ini" class="w-full bg-surface-container-high border border-white/10 rounded-xl py-4 px-4 text-on-surface focus:ring-1 focus:ring-secondary outline-none placeholder:text-on-surface-variant/30" type="password"/>
+                <input name="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Kata sandi baru (minimal 8 karakter)" class="w-full bg-surface-container-high border border-white/10 rounded-xl py-4 px-4 text-on-surface focus:ring-1 focus:ring-secondary outline-none placeholder:text-on-surface-variant/30" type="password"/>
+                <input name="password_confirm" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="Ulangi kata sandi baru" class="w-full bg-surface-container-high border border-white/10 rounded-xl py-4 px-4 text-on-surface focus:ring-1 focus:ring-secondary outline-none placeholder:text-on-surface-variant/30" type="password"/>
             </div>
             <button type="submit" class="mt-2 w-full bg-secondary text-on-secondary-fixed font-bold py-4 rounded-xl hover:opacity-90 transition-all shadow-[0_10px_30px_rgba(234,179,8,0.15)] active:scale-[0.98]">
                 Perbarui Keamanan
@@ -467,11 +529,21 @@
 
 <?php
 $pendingTasks = array_filter($todos, fn($todo) => $todo['status'] === 'Pending');
-$pendingTaskNames = array_map(fn($todo) => esc($todo['task']), $pendingTasks);
+$pendingTaskNames = array_map(static fn (array $todo): string => $todo['task'], $pendingTasks);
 ?>
 <script>
-const pendingTasks = <?= json_encode(array_values($pendingTaskNames)) ?>;
-const tasksByDate = <?= json_encode($tasksByDate ?? []) ?>;
+const pendingTasks = <?= json_encode(array_values($pendingTaskNames), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
+const tasksByDate = <?= json_encode($tasksByDate ?? [], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[character]);
+}
 
 function showNotifications() {
     if (pendingTasks.length > 0) {
@@ -524,7 +596,7 @@ function selectDate(dateStr) {
                 </div>
                 <div class="flex-grow">
                     <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-body-lg text-body-lg font-medium ${isCompleted ? 'text-on-surface-variant line-through' : 'text-on-surface'}">${task.task}</h4>
+                        <h4 class="font-body-lg text-body-lg font-medium ${isCompleted ? 'text-on-surface-variant line-through' : 'text-on-surface'}">${escapeHtml(task.task)}</h4>
                         <span class="font-label-caps text-label-caps text-on-surface-variant px-2 py-1 rounded-full border border-white/5 bg-white/5">${isCompleted ? 'Selesai' : priorityLabel}</span>
                     </div>
                 </div>
@@ -538,6 +610,16 @@ function selectDate(dateStr) {
 document.addEventListener("DOMContentLoaded", () => {
     const todayStr = '<?= date('Y-m-d') ?>';
     selectDate(todayStr);
+    const activeTab = window.location.hash.slice(1);
+    if (activeTab && document.getElementById(activeTab)) {
+        switchTab(activeTab, document.querySelector(`[href="#${activeTab}"]`));
+    }
+
+    if (localStorage.getItem('taskora-theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.getElementById('theme-icon').textContent = 'light_mode';
+    }
 });
 
 function toggleTheme() {
@@ -546,17 +628,20 @@ function toggleTheme() {
     if (html.classList.contains('dark')) {
         html.classList.remove('dark');
         html.classList.add('light');
+        localStorage.setItem('taskora-theme', 'light');
         icon.innerText = 'light_mode';
         icon.setAttribute('data-icon', 'light_mode');
     } else {
         html.classList.remove('light');
         html.classList.add('dark');
+        localStorage.setItem('taskora-theme', 'dark');
         icon.innerText = 'dark_mode';
         icon.setAttribute('data-icon', 'dark_mode');
     }
 }
 
 function switchTab(tabId, el) {
+    window.history.replaceState(null, '', '#' + tabId);
     document.querySelectorAll('.tab-content').forEach(tab => {
         tab.classList.add('hidden');
         tab.classList.remove('block');
@@ -644,6 +729,10 @@ function toggleViewMode(btn) {
                     <option value="Medium" selected>Sedang</option>
                     <option value="High">Tinggi</option>
                 </select>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Tenggat (opsional)</label>
+                <input name="due_date" class="w-full bg-surface-container-high border-none rounded-xl py-4 px-4 text-on-surface focus:ring-1 focus:ring-secondary outline-none" type="date"/>
             </div>
             <button type="submit" class="mt-4 w-full bg-secondary text-on-secondary-fixed font-bold py-4 rounded-xl hover:opacity-90 transition-all shadow-[0_10px_30px_rgba(234,179,8,0.15)] active:scale-[0.98]">
                 Simpan Target

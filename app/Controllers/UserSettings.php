@@ -8,22 +8,34 @@ class UserSettings extends BaseController
 {
     public function update()
     {
-        if (!session()->get('logged_in')) {
-            return redirect()->to('/login');
+        $currentPassword = $this->request->getPost('current_password');
+        $password        = $this->request->getPost('password');
+        $confirmPassword = $this->request->getPost('password_confirm');
+
+        if (! is_string($currentPassword) || ! is_string($password) || ! is_string($confirmPassword)) {
+            return redirect()->to(base_url('dashboard'))->with('error', 'Data kata sandi tidak valid.');
+        }
+
+        if (strlen($password) < 8 || strlen($password) > 72) {
+            return redirect()->to(base_url('dashboard'))
+                ->with('error', 'Kata sandi baru harus terdiri dari 8–72 karakter.');
+        }
+
+        if (! hash_equals($password, $confirmPassword)) {
+            return redirect()->to(base_url('dashboard'))->with('error', 'Konfirmasi kata sandi tidak cocok.');
         }
 
         $userModel = new UserModel();
-        $userId = session()->get('user_id');
+        $user       = $userModel->find((int) session()->get('user_id'));
 
-        $password = $this->request->getPost('password');
-        
-        if (!empty($password)) {
-            $userModel->update($userId, [
-                'password' => password_hash($password, PASSWORD_DEFAULT)
-            ]);
-            session()->setFlashdata('settings_success', 'Kata sandi berhasil diperbarui.');
+        if ($user === null || ! password_verify($currentPassword, $user['password'])) {
+            return redirect()->to(base_url('dashboard'))->with('error', 'Kata sandi saat ini salah.');
         }
 
-        return redirect()->to('/dashboard');
+        if (! $userModel->update($user['id'], ['password' => password_hash($password, PASSWORD_DEFAULT)])) {
+            return redirect()->to(base_url('dashboard'))->with('error', 'Kata sandi tidak dapat diperbarui.');
+        }
+
+        return redirect()->to(base_url('dashboard'))->with('settings_success', 'Kata sandi berhasil diperbarui.');
     }
 }

@@ -161,13 +161,13 @@
             </p>
 </div>
 <!-- Registration Form Section -->
-<form action="<?= base_url('register') ?>" method="POST" class="flex flex-col gap-stack-gap flex-1">
+<form action="<?= base_url('register') ?>" method="POST" class="flex flex-col gap-stack-gap flex-1" autocomplete="on">
 <?= csrf_field() ?>
 <!-- Success/Error Area (Dynamic Placeholder) -->
 <?php if (session()->getFlashdata('error')): ?>
 <div class="glass-card border-error/20 bg-error/5 p-element-padding-md rounded-xl flex items-center gap-3 mb-2">
 <span class="material-symbols-outlined text-error text-[20px]">error</span>
-<p class="text-error font-body-md"><?= session()->getFlashdata('error') ?></p>
+<p class="text-error font-body-md"><?= esc(session()->getFlashdata('error')) ?></p>
 </div>
 <?php endif; ?>
 <!-- Inputs -->
@@ -178,7 +178,7 @@
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">
                             person
                         </span>
-<input name="username" value="<?= old('username') ?>" required class="w-full h-14 pl-12 pr-4 glass-input rounded-xl text-on-surface placeholder:text-on-surface-variant/40 font-body-md" placeholder="Masukkan username Anda" type="text"/>
+<input name="username" value="<?= esc(session()->getFlashdata('username') ?? '') ?>" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_.-]+" autocomplete="username" class="w-full h-14 pl-12 pr-4 glass-input rounded-xl text-on-surface placeholder:text-on-surface-variant/40 font-body-md" placeholder="3–30 karakter: huruf, angka, titik, _ atau -" type="text"/>
 </div>
 </div>
 <div class="flex flex-col gap-2">
@@ -187,10 +187,7 @@
 <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">
                             lock
                         </span>
-<input name="password" required class="w-full h-14 pl-12 pr-12 glass-input rounded-xl text-on-surface placeholder:text-on-surface-variant/40 font-body-md" placeholder="••••••••" type="password"/>
-<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">visibility</span>
-</button>
+<input name="password" required minlength="8" maxlength="72" autocomplete="new-password" class="w-full h-14 pl-12 pr-12 glass-input rounded-xl text-on-surface placeholder:text-on-surface-variant/40 font-body-md" placeholder="Minimal 8 karakter" type="password"/>
 </div>
 </div>
 </div>
@@ -199,17 +196,6 @@
 <button type="submit" class="w-full bg-secondary text-on-secondary h-14 rounded-xl font-headline-md text-headline-md active:scale-[0.98] transition-transform flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(234,179,8,0.15)]">
                     Register
                 </button>
-<div class="flex items-center gap-4 my-8">
-<div class="h-[0.5px] flex-1 bg-white/10"></div>
-<span class="font-label-caps text-label-caps text-on-surface-variant/40">ATAU</span>
-<div class="h-[0.5px] flex-1 bg-white/10"></div>
-</div>
-<div class="flex flex-col gap-4">
-<button class="w-full glass-card h-14 rounded-xl font-body-md text-on-surface flex items-center justify-center gap-3 hover:bg-white/5 transition-colors border-white/5">
-<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPUf88Eb47-GwTG8LZd8V6H8_p8I_R9PYNx4tb1HQ1oQq4lO871dKxJfO2xDxAmbjIKtp9xFTnXA1k98AW5HRMpPH1WgmrzPvb9yncWdVZByj18MrNFGIHWtgJvY-zfa8Kf7bdWm_bO3P1glnqy6UIEqDgkUaBzWyAQmOe_hgdpu_10eSt6D9ALSmzRCy5u9XuY301kcpBqvt9qopV04rjSRdMu_nKmUT0e2Kpoc-XB3vlwo-c1ocv9JP1M7O5sXbCcF4xNOfJiQg"/>
-                        Lanjut dengan Google
-                    </button>
-</div>
 </div>
 </form>
 <!-- Footer -->

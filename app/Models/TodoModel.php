@@ -19,6 +19,8 @@ class TodoModel extends Model
         'status',
         'created_at',
         'updated_at',
+        'due_date',
+        'completed_at',
     ];
 
     protected $useTimestamps = false;

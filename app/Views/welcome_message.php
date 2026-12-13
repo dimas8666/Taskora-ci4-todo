@@ -132,9 +132,12 @@
 <span class="font-headline-lg text-headline-lg tracking-wider text-on-surface">Prioritas</span>
 </div>
 <?php if (isset($logged_in) && $logged_in): ?>
-<a href="<?= base_url('logout') ?>" class="text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200" title="Logout">
+<form action="<?= base_url('logout') ?>" method="POST">
+<?= csrf_field() ?>
+<button type="submit" class="text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200" title="Logout">
 <span class="material-symbols-outlined">logout</span>
-</a>
+</button>
+</form>
 <?php else: ?>
 <a href="<?= base_url('login') ?>" class="text-primary hover:opacity-80 transition-opacity active:scale-95 duration-200" title="Login">
 <span class="material-symbols-outlined">login</span>

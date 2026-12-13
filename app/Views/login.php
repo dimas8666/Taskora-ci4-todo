@@ -128,19 +128,19 @@
 </div>
 <!-- Login Card -->
 <div class="glass-panel rounded-xl p-element-padding-lg shadow-[0_40px_100px_rgba(0,0,0,0.4)]">
-<form action="<?= base_url('login') ?>" method="POST" class="flex flex-col gap-stack-gap">
+<form action="<?= base_url('login') ?>" method="POST" class="flex flex-col gap-stack-gap" autocomplete="on">
 <?= csrf_field() ?>
 <!-- Feedback States (Placeholders) -->
 <?php if (session()->getFlashdata('error')): ?>
 <div class="bg-error-container/20 border border-error/30 p-element-padding-md rounded-lg flex items-center gap-3 mb-2">
 <span class="material-symbols-outlined text-error" style="font-size: 20px;">error</span>
-<p class="text-error font-body-md"><?= session()->getFlashdata('error') ?></p>
+<p class="text-error font-body-md"><?= esc(session()->getFlashdata('error')) ?></p>
 </div>
 <?php endif; ?>
 <?php if (session()->getFlashdata('success')): ?>
 <div class="bg-secondary/10 border border-secondary/20 p-element-padding-md rounded-lg flex items-center gap-3 mb-2">
 <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<p class="text-secondary font-body-md"><?= session()->getFlashdata('success') ?></p>
+<p class="text-secondary font-body-md"><?= esc(session()->getFlashdata('success')) ?></p>
 </div>
 <?php endif; ?>
 <!-- Input Fields -->
@@ -148,18 +148,14 @@
 <label class="font-label-caps text-label-caps text-on-surface-variant ml-1">USERNAME</label>
 <div class="relative flex items-center">
 <span class="material-symbols-outlined absolute left-4 text-on-surface-variant">person</span>
-<input name="username" value="<?= old('username') ?>" required class="w-full bg-surface-container-lowest/30 border-0.5 border-white/10 rounded-lg py-4 pl-12 pr-4 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-secondary focus:bg-surface-container-lowest/50 transition-all outline-none" placeholder="Masukkan username Anda" type="text"/>
+<input name="username" value="<?= esc(session()->getFlashdata('username') ?? '') ?>" required minlength="3" maxlength="30" autocomplete="username" class="w-full bg-surface-container-lowest/30 border-0.5 border-white/10 rounded-lg py-4 pl-12 pr-4 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-secondary focus:bg-surface-container-lowest/50 transition-all outline-none" placeholder="Masukkan username Anda" type="text"/>
 </div>
 </div>
 <div class="space-y-2">
 <label class="font-label-caps text-label-caps text-on-surface-variant ml-1">PASSWORD</label>
 <div class="relative flex items-center">
 <span class="material-symbols-outlined absolute left-4 text-on-surface-variant">lock</span>
-<input name="password" required class="w-full bg-surface-container-lowest/30 border-0.5 border-white/10 rounded-lg py-4 pl-12 pr-12 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-secondary focus:bg-surface-container-lowest/50 transition-all outline-none" placeholder="••••••••" type="password"/>
-<span class="material-symbols-outlined absolute right-4 text-on-surface-variant cursor-pointer hover:text-on-surface">visibility</span>
-</div>
-<div class="text-right">
-<a class="font-body-md text-secondary/80 hover:text-secondary text-[12px] transition-colors" href="#">Lupa Password?</a>
+<input name="password" required minlength="8" maxlength="72" autocomplete="current-password" class="w-full bg-surface-container-lowest/30 border-0.5 border-white/10 rounded-lg py-4 pl-12 pr-12 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-secondary focus:bg-surface-container-lowest/50 transition-all outline-none" placeholder="••••••••" type="password"/>
 </div>
 </div>
 <!-- Action Button -->

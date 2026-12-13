@@ -63,6 +63,9 @@ Vagrantfile
 /writable/debugbar/*
 !/writable/debugbar/index.html
 
+/public/ci_sessions/*
+/public/writable/session/*
+
 php_errors.log
 
 #-------------------------

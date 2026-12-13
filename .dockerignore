@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+vendor
+writable/cache
+writable/debugbar
+writable/logs
+writable/session
+writable/uploads
+public/ci_sessions
+public/writable
+tests
+builds

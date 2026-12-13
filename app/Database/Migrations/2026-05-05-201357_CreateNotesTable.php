@@ -8,6 +8,10 @@ class CreateNotesTable extends Migration
 {
     public function up()
     {
+        if ($this->db->tableExists('notes')) {
+            return;
+        }
+
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',

@@ -1,13 +1,11 @@
 {
-    "name": "codeigniter4/appstarter",
-    "description": "CodeIgniter4 starter app",
+    "name": "dimas8666/taskora-ci4-todo",
+    "description": "A personal task management application built with CodeIgniter 4.",
     "license": "MIT",
     "type": "project",
-    "homepage": "https://codeigniter.com",
+    "homepage": "https://github.com/dimas8666/Taskora-ci4-todo",
     "support": {
-        "forum": "https://forum.codeigniter.com/",
-        "source": "https://github.com/codeigniter4/CodeIgniter4",
-        "slack": "https://codeigniterchat.slack.com"
+        "source": "https://github.com/dimas8666/Taskora-ci4-todo"
     },
     "require": {
         "php": "^8.2",
